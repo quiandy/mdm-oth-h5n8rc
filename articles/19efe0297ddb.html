@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Google Presents Its Grand Plan</title>
+<style>
+  body { margin: 0; background: #fff; color: #242424; font: 20px/1.6 Georgia, "Times New Roman", serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { font: 700 40px/1.2 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; margin: 0 0 8px; }
+  h2, h3 { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; margin: 40px 0 8px; line-height: 1.25; }
+  .subtitle { color: #6b6b6b; font: 22px/1.4 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; margin: 0 0 24px; }
+  .meta { font: 14px/1.5 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #6b6b6b; border-bottom: 1px solid #e5e5e5; padding-bottom: 16px; margin-bottom: 32px; }
+  .meta a { color: #6b6b6b; }
+  p { margin: 0 0 24px; } figure { margin: 32px 0; }
+  img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  figcaption { text-align: center; font: 14px/1.4 sans-serif; color: #6b6b6b; margin-top: 8px; }
+  blockquote { border-left: 3px solid #242424; margin: 24px 0; padding-left: 20px; font-style: italic; }
+  pre { background: #f2f2f2; padding: 16px; overflow-x: auto; font: 15px/1.5 Menlo, Consolas, monospace; }
+  a { color: #1a8917; }
+  @media (prefers-color-scheme: dark) { body { background: #191919; color: #e6e6e6; } pre { background: #2a2a2a; } }
+</style></head><body><main>
+
+<h1>Google Presents Its Grand Plan</h1>
+<p class="subtitle">The Insights of Google I/O</p>
+<div class="meta">Ignacio de Gregorio · 2025-05-21 · 14 min read<br/><a href="https://medium.com/@ignacio.de.gregorio.noblejas/google-presents-its-grand-plan-19efe0297ddb">https://medium.com/@ignacio.de.gregorio.noblejas/google-presents-its-grand-plan-19efe0297ddb</a><br/>saved 2026-12-17</div>
+<figure><img alt="" src="https://miro.medium.com/v2/resize:fit:1400/format:webp/0*-KEquJYKylNjdt-s.jpg"/></figure>
+<p>We rarely see a company release as many new products and features as Google did in yesterday’s annual Google I/O conference. The amount of new AI stuff was, quite frankly, overwhelming.</p>
+<p>Developers and investors cheered, but yesterday’s presentation was much more meaningful than what most news captured. Amongst the chaotic overflow, <strong>there was a pattern:</strong></p>
+<blockquote><p><strong>Yesterday marked the day Google stopped being a search company and became an ‘everything app’ company</strong>.</p></blockquote>
+<p>Today, I’ll summarize all that is needed to know while explaining this pattern or end goal and how it affects Google’s future. Well, I’ll just say it: <strong>I believe Google is a terribly undervalued stock</strong>, and the change that is coming to the company isn’t remotely priced in.</p>
+<p>Thus, if you care about investing in markets or AI, are a worker in fields like design, programming, or art in general, or want to know what to make of AI’s latest advancements, the information shared in this piece will be valuable to you.</p>
+<blockquote><p>In a world filled with self-proclaimed experts and low signal-to-noise, first principles analysis and AI rarely go together. But here, they do.</p></blockquote>
+<h2>TheWhiteBox by Nacho de Gregorio</h2>
+<h3>The newsletter to stay ahead of the curve in AI</h3>
+<h2>An Endless List of Features and Products</h2>
+<p>Google’s list of products and features released yesterday is enormous. But here’s my best shot at doing a comprehensive “summary.”</p>
+<blockquote><p><strong>Note 1:</strong> I’ll continuously refer to an AI model called ‘Gemini’ and different versions of it like ‘Pro’ and ‘Flash’. I’ll explain later what it really is and what it means to Google’s future, but for now just now it’s Google’s main way of introducing AI everywhere.</p><p><strong>Note 2: </strong>Most of the products and features shown here will have amazingly impressive demo videos that will leave you doubting everything around you. Please realize these are demos so, as with all things AI, <strong>I suggest you apply a healthy dose of skepticism and downgrade your expectations.</strong></p></blockquote>
+<h3>New Models</h3>
+<p>The first thing we need to talk about is the new AI models. Here, they introduce:</p>
+<ul><li><strong>A new version of their main workhorse model</strong>, Gemini 2.5 Flash, one that, according to <a href="https://lmarena.ai/">LMArena</a>, <strong>would be the second best all-around model </strong>(this is, of course, subjective at best). But what’s not debatable is how cheap it is, having the best performance per dollar of all Generative AI models with the exception, maybe, of Grok-3 mini (not shown below).</li></ul>
+<figure><img alt="" src="https://miro.medium.com/v2/format:webp/1*fNTIDar1qpFWCdnZZSt01A.png"/></figure>
+<ul><li>Additionally, all Gemini thinking models (models that can think for longer on a task, sometimes known as ‘reasoning models’) will now have a granular thinking model that can be adjusted, giving you more control over how long models think (and charge you).</li><li>The first real technical announcement was a new diffusion model for text called <strong><em>Gemini Diffusion</em></strong>. This is a considerable departure from traditional large language models like ChatGPT in which <strong>text is generated from a ‘coarse-to-fine’ approach instead of predicting the sequence word by word as most text AI models do today</strong>. <a href="https://x.com/bodonoghue85/status/1924930186858135632">Here’s a video to showcase this,</a> but if you care to know how this works under the hood, <a href="https://medium.com/@ignacio.de.gregorio.noblejas/is-mercury-a-change-of-order-in-ai-663d4d78f292">I wrote about this architecture on Medium recently</a>.</li></ul>
+<blockquote><p>The core intuition is to see the generative process of these models as similar to drawing. In drawing, you don’t draw every single detail in the picture from left to right, top to down. Instead, you first draw a sketch, and then refine it. Gemini Diffusion models work that way, but for text.</p><p>Due to this ‘counterintuitive’ generative method, it’s fast, reaching speeds of 2,000 tokens/second. At that speed, <strong>that model could write this article in less than two seconds</strong>. It’s particularly strong at coding.</p></blockquote>
+<ul><li><strong>A new Gemini nano model for smartphones</strong>, Gemma3n, a model that can run on-device (it can be downloaded, so it doesn’t require an Internet connection) and is surprisingly good for its size and based on a Matryoshka architecture. As an AI technical nerd, <strong>I believe this is the most exciting and significant technical breakthrough they introduced</strong> and warrants an entire piece I’ll soon publish.</li><li><strong>A new inference-time compute feature called <em>Deep Think</em></strong>. In a nutshell, it allows the flagship model, Gemini 2.5 Pro, to think on a task for much, much longer than initially allowed, setting new state-of-the-art results in maths, code, and multimodality benchmarks:</li></ul>
+<blockquote><p>This comes from the idea that, currently, most performance improvements are driven by allocating more compute to any given task during inference (while the model works on the task). This idea is called test-time compute, and is akin to you allocating more ‘thinking’ to a math problem in order to increase the chances you solve it.</p></blockquote>
+<figure><img alt="" src="https://miro.medium.com/v2/format:webp/1*x3Sz9c9oSfiP8pGTyphoIg.png"/></figure>
+<p>Now, on to the products themselves, starting with media and design.</p>
+<h3>Media &amp; Design</h3>
+<p>The first interesting release is <strong><em>Stitch</em></strong>, a product that allows designers and developers to swiftly generate complete frontend interfaces from mere textual descriptions or sketches. In other words, it is <a href="https://x.com/stitchbygoogle/status/1924947794034622614">a UI design and frontend generator that looks pretty powerful</a>.</p>
+<blockquote><p>Side note, it’s based on a product by GalileoAI, which was acquired recently by Google.</p></blockquote>
+<p>Stitch significantly accelerates prototyping, enabling conversational refinement and seamless export to popular design tools like Figma or HTML/CSS code.</p>
+<blockquote><p>Importantly, <a href="https://stitch.withgoogle.com/">you can test it here for free</a> (again, if high traffic allows it)</p></blockquote>
+<p>For creative media, Google introduced powerful generative AI technologies such as <strong>Veo 3</strong> and <strong>Imagen 4</strong>.</p>
+<p>Notably, Veo 3 supports native audio synchronization, enabling users to create dynamic, multimodal video content from simple prompts. In layman’s terms, <strong>you can now generate videos with audio that are surprisingly good</strong>.</p>
+<blockquote><p>At this point, AI video generation is getting so good that it is becoming impossible to discern from real life.</p></blockquote>
+<figure><img alt="" src="https://miro.medium.com/v2/resize:fit:1400/format:webp/1*sOtliACdFTogax3p56cGFA.gif"/><figcaption>Video generated by Veo 3</figcaption></figure>
+<blockquote><p>I’m not particularly interested in video generation, <strong>but this is by far the most visually-impressive release</strong>. Google is leaps and bounds ahead of competition here. But for me, video models’ most powerful feature is not the videos it generates (more on that later).</p></blockquote>
+<p>Complementing these, they also released <strong><em>Flow</em></strong>, <strong>a generative filmmaking app </strong>that allows users to craft short films effortlessly by editing several AI-generated bits:</p>
+<figure><img alt="" src="https://miro.medium.com/v2/resize:fit:1400/format:webp/1*7IqH54-B9d7gLt2bRzH-Og.gif"/><figcaption>Video generated using Veo and Flow</figcaption></figure>
+<blockquote><p>Flow could have serious repercussions for the video editing industry, which encompasses Hollywood to simple YouTube videos. There’s a lot of money to be made — and sadly, lost — here.</p></blockquote>
+<h3>Coding</h3>
+<p>In the domain of coding, Google introduces two big products: a new agent feature and a new model type.</p>
+<p>The first is the official launch of <strong>Google’s first background agents</strong>, Jules. This is Google’s take on the hottest trend in AI right now<strong>, the idea of having autonomous coding agents that work for you asynchronously to your workflow</strong>.</p>
+<p>In other words, they work in parallel to you so that you can offload them work you aren’t willing or capable of doing at that time, such as dependency upgrades, refactoring, and test writing.</p>
+<blockquote><p>If you have a GitHub repository, you can try Jules today here. <a href="https://jules.google.com/task">It’s free to try,</a> if high traffic restrictions allows you.</p></blockquote>
+<p>Simultaneously, they have evolved their coding notebook service,<strong><em> Google Colab</em></strong>, by integrating Gemini to manage multi-step data workflows autonomously.</p>
+<p>At this point,<em> can you consider yourself an AI company if you aren’t offering an AI-enhanced coding editor?</em></p>
+<h3>Enterprise Software</h3>
+<p>Enterprise use cases are also central to Google’s strategy. As such, they are making Gemini even more woven into the fabric of every single Google Workspace product, from Gmail to Google Meet.</p>
+<p>For instance, the familiar “Smart Reply” feature (which suggests short replies to emails) is now improved with Gemini. Currently, Smart Reply’s suggestions are generic, so the new version will analyze the context of your emails (and even files in Google Drive linked in your email) to draft more personalized, context-aware responses.</p>
+<p>The important thing to outline here is that <strong>they are trying to make the AI experience much more proactive</strong>, meaning the models will naturally remind you of stuff, improve searches based on previous ones, and so on.</p>
+<blockquote><p>Of course, this requires personalization, <strong>which in turn requires you to trust these models with all your data.</strong></p><p>Many people won’t be happy with this, but they did say it would be an opt-out thing and, allegedly, will let you decide what information the model sees or not. That said, this is a trade-off you have to make if you want to maximize the utility of AI for you: <strong>context is all that matters, so the more context it has, the better it will perform, at the expense of your own privacy</strong>.</p><p><strong>What’s more important for you, privacy or performance?</strong></p></blockquote>
+<p>This is also a matter of data security for enterprises; <strong>giving uncontrolled access to enterprise data to models is never a good option</strong>.</p>
+<p>For that reason, I believe many companies will opt for Google’s distributed cloud (GDC), <a href="https://cloud.google.com/blog/products/ai-machine-learning/run-gemini-and-ai-on-prem-with-google-distributed-cloud">which was announced a few weeks ago</a> and allows on-premise implementation of Gemini models.</p>
+<h3>Virtual Meetings</h3>
+<p>Talking about enterprise use cases, they also introduced two interesting products here:</p>
+<ul><li>Google Meet’s AI-powered live translation feature performs live English-Spanish translation during online meetings.</li></ul>
+<blockquote><p>As a native Spanish speaker, <strong>I found the demo to be considerably underwhelming</strong>, to say the least. As happens with ChatGPT, the experience considerably degrades between English and Spanish whenever there’s audio in the mix; models are still too English-focused.</p></blockquote>
+<ul><li>They also introduced <a href="https://youtu.be/sO_87KG2vRk?si=ZpVxvs221uRIvjiV"><strong><em>Google Beam</em></strong></a>, a system of cameras that will take the video stream you’re seeing of your colleague, friend, or family member and make it 3D. <strong>It's a fascinating piece of engineering but certainly not life-changing</strong>.</li></ul>
+<p>But Google’s most hyped features came from two main areas: <strong>computer agents</strong> and <strong>live assistants</strong>.</p>
+<h3>Computer Agents</h3>
+<p>First and foremost, they showed the progress on <strong><em>Project Mariner</em></strong>, their computer agent system (models that interact with computer interfaces on your behalf).</p>
+<p>They announced they would be coming soon to the Gemini API and to RPA platforms like UiPath or Automation Anywhere, which means developers may soon be able to automate more complex tasks using AI in a similar fashion to how they already can with OpenAI’s Operator offered via their API.</p>
+<p>Personally, <strong>I find computer agents to have the largest gap between hype and utility</strong>: tremendously flashy demos for products that are borderline useless in today’s world, at least at the current stage of progress.</p>
+<blockquote><p>In a serious world, they are toys, not products.</p><p>They do have the potential to be very powerful, <strong>but current AI performance considerably degrades the more the number of steps in a task increases</strong>, so they are useful only for very simple tasks you can simply do yourself; if you’re automating the search for a flight to Denver, you’re not an AI power user. You’re just lazy.</p></blockquote>
+<h3>Life assistants</h3>
+<p>Talking about ‘flashy’ demos, they also showed the progress of Project Astra, turning the Gemini app into your everyday life companion.</p>
+<p>By allowing Gemini access to your smartphone’s camera,<strong> Gemini can see what you see</strong> and help you with daily tasks such as fixing a bike, making swift purchases based on the task at hand, and performing ‘live search,’ allowing you to get immediate answers to questions about things you see in the open world.</p>
+<p>As with computer agents, <a href="https://www.youtube.com/watch?v=JcDBFAm9PPI">they showed a tremendously flashy demo</a> that I’m pretty sure is far from the average real experience today.</p>
+<blockquote><p>Therefore, in line with my thoughts on computer agents, and as I mentioned at the beginning, <strong>please take these projects more as a vision into the future of how AI will be embedded into our lives</strong>, but not as an accurate representation of real-life interactions with current AI products. At least until we see it fully deployed.</p></blockquote>
+<p>But, of course, we couldn’t forget about search.</p>
+<h3>Search</h3>
+<p>Regarding its main cash cow,<strong> it seems Google is finally comfortable looking it in the eyes</strong>, accepting that times have changed, and embracing the change.</p>
+<p>They introduced <strong><em>AI Mode</em></strong>, which integrates Gemini-driven conversational experiences directly into Google’s flagship product, <a href="https://x.com/OfficialLoganK/status/1924889517619892687">providing deeper, synthesized insights rather than simple search results</a>.</p>
+<p>Moreover, they plan to include a deep search feature in search, too, akin to their Deep Research product, which they championed months ago and has since been copied by every AI Lab on this planet. <strong>This will allow the AI models to search for much longer and achieve better results</strong>.</p>
+<blockquote><p>This is clearly the future of Internet search and, once again, it’s going to be very hard to compete with these guys.</p><p>However, a very important question remains: <strong>how will Google monetize this? </strong>Ads will be added someway somehow, but Google needs to be very careful on how they implement this to ensure advertisers get sales.</p><p>They are disrupting their own $200 billion a year business, so they better get it right.</p></blockquote>
+<p>Importantly, many of these products will be consolidated at the pricing level according to three tiers, with Google AI Ultra being the most comprehensive one at $<a href="https://blog.google/products/google-one/google-ai-ultra/">249 per month</a>.</p>
+<blockquote><p>Honestly, I’m not considering paying that price for any AI product right now; it seems too far-fetched, at least for me.</p></blockquote>
+<p>As you may have noticed, that’s a lot of information to digest. But in this apparently chaotic manifold of seemingly unrelated products and features, there’s a common pattern.</p>
+<blockquote><p>And understanding this pattern means understanding Google’s future.</p></blockquote>
+<h2>Google’s Grand Plan</h2>
+<p>The key name in Google’s strategy is Gemini. <em>But what is Gemini really, and what does it tell about Google’s future?</em></p>
+<h3>The Foundation of Google’s business</h3>
+<p>In today’s age, most of the attention and capital invested in AI goes into one single place: foundation models.</p>
+<p>The idea comes from breaking a historical mantra in AI. Before the advent of these models, most AI was ‘deep,’ <strong>meaning that every use case required its own AI model trained for that unique use</strong>.</p>
+<p>But over the last decade, by discovering an architecture that scales in line with hardware progress, mainly Transformers running on GPUs, and by exposing these models to vast amounts of data, we have realized that<strong> if we train AI on “everything,” it becomes sort of helpful for “everything”</strong> (‘everything’ is doing a lot of work here, but bear with me).</p>
+<blockquote><p>In a nutshell, this meant creating ‘generalist models’ that can be repurposed with little effort (at least theoretically) for almost any task.</p></blockquote>
+<p>At first, these models were trained solely on text due to the sheer amount of available text and also because it was the first data type we ‘cracked,’ hence first emerging as ‘Large Language Models,’ But these days, these models are trained in almost any data type, from text to video or audio.</p>
+<blockquote><p>One single model, all data.</p></blockquote>
+<p>In practice, this means that this model can read text, see images or video, hear audio… and combine all of them if needed.</p>
+<p><em>But why am I telling you this?</em></p>
+<p>Simple, because Google’s particular version of this, the Gemini model, is present in most, if not all, of the products and features we have discussed today; <strong>every Google product is now, in some shape or form, a Gemini product</strong>.</p>
+<p>This is quite possibly the first time we have seen the future of software in bright lights:</p>
+<p>An AI backend (an AI model running the show under the hood), repurposed for every single use case you can possibly imagine:</p>
+<ol><li>from generating entire films,</li><li>to helping a blind person cross the street,</li><li>to supporing you in coding your following software product,</li><li>or aiding in your search for that Basque Cheesecake recipe you longed for.</li></ol>
+<blockquote><p>It’s what one could define as an ‘everything app’, a system that meets you at every problem you have in your daily life.</p></blockquote>
+<p>But beyond product, and perhaps more importantly, <strong>two quotes from yesterday’s event that went over most AI influencers and media heads hold the key to what Google is trying to do here</strong>.</p>
+<h3>The End Game: World Models</h3>
+<p>Demis Hassabis, a recent Nobel awardee and the CEO of Google Deepmind, Google’s AI arm, appeared on stage for just a few minutes,<strong> but his words carried more weight than those of all the speakers combined.</strong></p>
+<p>He described Google’s mission with its flagship AI model, Gemini, as becoming a ‘world model,’ a model that can, for lack of a better definition, <em>“predict the world.”</em></p>
+<p>These are grandiose terms, <em>but what does that even mean?</em></p>
+<p>What he’s implying is one of the holy grails of AI, a model that can perceive and understand our world and make successful predictions about what will happen next.</p>
+<p>This is heavily inspired by the human brain, which, using active inference, continually receives sensory feedback from our physical bodies about the world around it and makes successful predictions on what to do next in order to maximize survival.</p>
+<blockquote><p>Although it’s more nuanced and some neurosciensits may want to kill me for saying this, <strong>one could make sense of a ‘world model’ as a ‘common sense model,’</strong> one that prevents models from putting themselves at risk in a partially observable world.</p></blockquote>
+<p>Importantly, he also mentioned how they would do this: <strong>by emerging both the Veo model with Gemini.</strong></p>
+<p>In fact, we don’t have to resort to imagination to fathom what this idea of a ‘world model’ would look like.</p>
+<p>A few months ago, they released Genie 2 (<a href="https://medium.com/@ignacio.de.gregorio.noblejas/google-evolves-the-ai-genie-and-its-impressive-a4642b547c9a">a model, by the way, I covered here back in December</a>); upon receiving an input frame, the user can actively interact with the model as if it were a video game, as the model generates the successive frames based on the previous ones and the user’s input action:</p>
+<figure><img alt="" src="https://miro.medium.com/v2/resize:fit:1400/format:webp/0*n0CukyHWTVzuaQTZ.gif"/></figure>
+<p>Of course, this is a very primitive version of this vision, but the idea is evident: if a model can predict and generate what frames come next based on past context and sudden action,<strong> it can predict how the world will evolve based on its current state and chosen actions.</strong></p>
+<p>Thinks like causality and real understanding are often clearly lacking in frontier models, which mostly pretend to understand things they really don’t.</p>
+<p>World models aim to fix this and, in the process, guarantee Google’s survival.</p>
+<p>So, <em>what’s the takeaway?</em></p>
+<h2>To Google, Current Products are just stepping stones</h2>
+<p>Future versions of these world models could be crucial for areas like robotics (for robots to inhabit our physical world) and, to plenty of researchers, represent the form factor of what true Artificial Intelligence should one day be:</p>
+<p>One that understands the world in its natural form, not via the lens of text and still images like our current models do; a necessary step for AI to successfully onboard the physical world instead of eternally living inside the digital confines of the Internet.</p>
+<p>Importantly, no other AI lab on the planet makes close to the progress Google Deepmind is making in this area.</p>
+<p>I know, I know, I’m starting to sound like a Google spokesperson here. Thus, once again, <strong>I remind you that most of the things you’ve seen today are still products in the making that have been shown to us in carefully rehearsed demos</strong>.</p>
+<p>For all we know, we can’t say for sure if this is the winning bet in the AI race, and some people will swear against this vision completely. And, being honest, we could soon stagnate progress and go back to square one, and Google’s entire business would be cut in half as a result.</p>
+<p>But for the better or the worse, it’s nice to see that Google’s vision is, at the very least, <strong>aware of current limitations and showing us a clear-cut view of what they aspire to.</strong></p>
+<blockquote><p>If you enjoyed the article, I tend to share more simplified thoughts on my <a href="https://www.linkedin.com/in/ignacio-de-gregorio-noblejas/">LinkedIn</a>. As a reminder, you can also <a href="https://thewhitebox.beehiiv.com/subscribe">subscribe to my newsletter</a>.</p></blockquote>
+
+</main></body></html>
