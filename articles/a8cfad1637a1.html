@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>How I Wildly Over-Engineered My Halloween Decorations</title>
+<style>
+  body { margin: 0; background: #fff; color: #242424; font: 20px/1.6 Georgia, "Times New Roman", serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { font: 700 40px/1.2 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; margin: 0 0 8px; }
+  h2, h3 { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; margin: 40px 0 8px; line-height: 1.25; }
+  .subtitle { color: #6b6b6b; font: 22px/1.4 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; margin: 0 0 24px; }
+  .meta { font: 14px/1.5 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #6b6b6b; border-bottom: 1px solid #e5e5e5; padding-bottom: 16px; margin-bottom: 32px; }
+  .meta a { color: #6b6b6b; }
+  p { margin: 0 0 24px; } figure { margin: 32px 0; }
+  img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  figcaption { text-align: center; font: 14px/1.4 sans-serif; color: #6b6b6b; margin-top: 8px; }
+  blockquote { border-left: 3px solid #242424; margin: 24px 0; padding-left: 20px; font-style: italic; }
+  pre { background: #f2f2f2; padding: 16px; overflow-x: auto; font: 15px/1.5 Menlo, Consolas, monospace; }
+  a { color: #1a8917; }
+  @media (prefers-color-scheme: dark) { body { background: #191919; color: #e6e6e6; } pre { background: #2a2a2a; } }
+</style></head><body><main>
+
+<h1>How I Wildly Over-Engineered My Halloween Decorations</h1>
+<p class="subtitle">Forget fake cobwebs. I used object detection to make my house’s lights react to every move you make.</p>
+<div class="meta">Anže Kravanja · 2025-10-31 · 6 min read<br/><a href="https://medium.com/@anzekravanja/how-i-wildly-over-engineered-my-halloween-decorations-a8cfad1637a1">https://medium.com/@anzekravanja/how-i-wildly-over-engineered-my-halloween-decorations-a8cfad1637a1</a><br/>saved 2026-12-16</div>
+<figure><img alt="" src="https://miro.medium.com/v2/resize:fit:1400/format:webp/0*D3GL1zkujNbO-9g0"/><figcaption>Photo by <a href="https://unsplash.com/@francesfrehaphotography?utm_source=medium&amp;utm_medium=referral">Miriam Benarroch-Altman</a> on <a href="https://unsplash.com?utm_source=medium&amp;utm_medium=referral">Unsplash</a></figcaption></figure>
+<p>Halloween is here, and as a first-time homeowner in a neighborhood teeming with kids from the nearby school, I felt a certain… obligation. It’s fair to expect some kiddos roaming around, and I had to do <em>something</em>.</p>
+<p>But what?</p>
+<p>My artistic skills, to put it mildly, are underdeveloped. I can’t carve a pumpkin to save my life, and my attempts at spooky decorations usually end up looking more sad than scary. But I can code. So, I asked myself the classic programmer’s question:</p>
+<blockquote><p>What can I control with a computer in my house?</p></blockquote>
+<p>As it turns out, I have a web camera watching my front yard and a collection of Philips Hue lights ready to do my bidding via an API. The gears started turning. Maybe I could use my coding skills to create something truly unique and interactive.</p>
+<h2>The Idea</h2>
+<p>My plan was to make the house feel alive, reacting to trick-or-treaters based on their distance and movement. The house’s lights would be its voice, responding differently as people approached: a friendly hello, a cautious ramp-up, and finally, a full-on spectral flicker fest.</p>
+<p>I have two Hue lightbulbs and one light strip. One bulb is the front porch light, another illuminates a large window, and the light strip covers a second big window, with the extra superpower of producing a whole spectrum of colors.</p>
+<p>Here’s the spooky sequence I devised:</p>
+<ol><li><strong>The Lure:</strong> When someone walks on the sidewalk, the house says “hello.” All three lights perform a Morse code “HI” (…. ..). This digital siren call is meant to catch their eye and draw them toward a giant, tantalizing bowl of candy on the front steps. But little do they know what’s waiting for them next.</li><li><strong>The Approach:</strong> If they take the bait and turn into the yard, the lights begin to slowly increase in brightness. The closer they get, the brighter the lights become. It’s the house taking notice, its focus intensifying on the approaching target. If they stop, the lights dim back to a default state, as if the house has lost interest. But the moment they move again, the ramp-up continues.</li><li><strong>The Payoff:</strong> Once they reach about 3 feet from the candy, all hell breaks loose. The lights go crazy, flickering manically in a chaotic, colorful, spooky display. A digital poltergeist unleashed!</li></ol>
+<p>Anyway, that’s the idea!</p>
+<h2>Key Parts of the Solution &amp; Learnings</h2>
+<h3>Ultralytics and YOLO</h3>
+<p>To see the trick-or-treaters, I needed computer vision. I turned to Ultralytics, an amazing Python package that provides an incredibly easy and streamlined way to use YOLO (You Only Look Once) computer vision models. YOLO is a state-of-the-art object detection algorithm that is famous for its speed and accuracy. It processes entire images in a single pass, making it perfect for real-time video.</p>
+<p>With Ultralytics, it’s simple to not just detect people, but also to <em>track</em> them from frame to frame, assigning a persistent ID to each person.</p>
+<pre>model = YOLO("yolo11l.pt")<br/>...<br/>result = model.track(<br/>        frame,<br/>        stream=True,<br/>        persist=True,<br/>        classes=[0],  # 0 -&gt; person<br/>        conf=0.1,<br/>        imgsz=(1920, 1088),<br/>        device="mps",<br/>        verbose=False,<br/>    )</pre>
+<p>The <code>results</code> object contains everything needed to know who is in the frame. I then pass this information into a custom class called <code>HalloweenScene</code>, which acts as the brain of the operation. It keeps track of each person's history, speed, and distance, deciding what the lights should do next.</p>
+<pre>class HalloweenScene(object):<br/>def __init__(<br/>    self,<br/>    strip_light: StripLight,<br/>    front_door_light: FrontDoorLight,<br/>    ambient_light: AmbientLight,<br/>    history_maxlen: int = 10,<br/>    validity_required: int = 6,<br/>    max_distance: float = 15.0,<br/>    max_speed: float = 0.5,<br/>    min_brightness: int = 5,<br/>    max_brightness: int = 100,<br/>    hello_cooldown: float = 30.0,<br/>    hello_lifetime_threshold: float = 1.5,<br/>    spooky_distance: float = 2.0,<br/>    prune_timeout: float = 60.0,<br/>):<br/>    ...<br/><br/>def track_state(self, frame, tracked_objects):<br/>    ...<br/><br/>def _ensure_scene(self, scene_name: str, **kwargs):<br/>    ...<br/><br/>def conduct(self, tracked_objects=None):<br/>    ...<br/><br/>def reset_all(self, on: bool = False, brightness: int = 100):<br/>    ...<br/><br/>def scene_default(self, stop_event=None):<br/>    ...<br/><br/>def scene_hello(self, stop_event=None, **kwargs):<br/>    ...<br/><br/>def scene_spooky(self, stop_event=None, **kwargs):<br/>    ...<br/><br/>def scene_feels(self, stop_event=None, brightness: int = 5, **kwargs):<br/>    ...<br/><br/>def start_scene(self, scene_name: str, **kwargs):<br/>    ...<br/><br/>def wait_scene_end(self):<br/>    ...<br/><br/>def end_scene(self):<br/>    ...</pre>
+<p>This class ensures that at any time, the system knows what the camera sees, where people are, and how fast they’re moving, allowing it to conduct the light show accordingly.</p>
+<figure><img alt="" src="https://miro.medium.com/v2/resize:fit:1400/format:webp/1*LNsC7_hnTZDeFzU3zSNB9g.png"/><figcaption>Person detection with speed and distance to the candy! Created by the author.</figcaption></figure>
+<h3>From Pixels to Pavement</h3>
+<p>The coolest part of this project was figuring out where people were in the <em>real world</em>, not just on my 2D camera feed. Professionals call this <strong>homography</strong>. In computer vision, any two images of the same flat surface are related by a homography, which is essentially a 3x3 matrix that maps points from one view to another.</p>
+<p>The idea is to project a pixel from the camera’s coordinate system, like a point at (x=1250, y=980) near the bottom of the screen, to a meaningful coordinate in my yard, like (X=5.2 feet, Y=18.7 feet). This turns “a person is detected” into “a person is 10 feet from the candy.”</p>
+<figure><img alt="" src="https://miro.medium.com/v2/resize:fit:1400/format:webp/1*KjFmynXUWdAaSzWrYPIsog.png"/><figcaption>Image created with Gemini by the author.</figcaption></figure>
+<p>To do this, I needed to map at least four points from the real world to the camera’s view. So, I placed shopping bags at measured locations in my yard, took a photo, and then used a small helper script using the OpenCV (<code>cv2</code>) Python package to click on the bags in the image and enter their real-world coordinates. This calculated the magical homography matrix <code>H</code>.</p>
+<figure><img alt="" src="https://miro.medium.com/v2/resize:fit:1400/format:webp/1*NvNonD0Ctthzqb9HqQtozQ.jpeg"/><figcaption>Me and the shopping bags calculating the homography. Picture taken by the author.</figcaption></figure>
+<p>To be honest, this was one of the most satisfying things to get working. It was pretty easy to pull off and gave the whole project a new dimension of spatial awareness.</p>
+<h3>Controlling Hue Lights is Fun</h3>
+<p>With the “eyes” and “brain” in place, I needed to give the house its “voice.” The Philips Hue lights were perfect for this. Their API allows for real-time control over brightness, color, and even built-in effects. Using the <code>python-hue-v2</code> library, this became a breeze.</p>
+<p>I created a custom <code>HalloweenLight</code> class that added the specific behaviors I needed, like a Morse code blinker and a spooky flicker.</p>
+<pre>class HalloweenLight(Light):<br/>    def hi(<br/>        self, dot_duration: float = 0.7, brightness: int = 100, stop_event: Event = None<br/>    ):<br/>        # Morse code for "HI": H = "....", I = ".."<br/>        morse_hi = [".", ".", ".", ".", " ", ".", "."]<br/>        self.brightness = brightness<br/>        self.on = False<br/>        time.sleep(dot_duration)<br/>        for symbol in morse_hi:<br/>            if stop_event and stop_event.is_set():<br/>                break<br/>            # ... (logic to turn light on/off) ...<br/>            self.on = True<br/>            time.sleep(dot_duration)<br/>            self.on = False<br/>            time.sleep(dot_duration)</pre>
+<p>The <code>StripLight</code> class got its own special <code>spooky</code> method that uses the API's "glisten" effect for a dynamic, shimmering look. By running each light's control logic in a separate thread, I could have them all perform different actions simultaneously, creating a coordinated and complex light show.</p>
+<h2>Conclusion</h2>
+<p>I purposefully wrote this article before Halloween to spare myself the embarrassment of a potential disaster or, even worse, no kids showing up at all. Either way, this project was a fantastic excuse to dive into object detection and the Hue API. I learned a few things along the way, and hopefully, it will make for a memorable night for some trick-or-treaters. Now, I just have to wait and see if the candy bowl and my code survive the night.</p>
+
+</main></body></html>

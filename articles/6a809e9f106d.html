@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Internet Almost Became a Menu</title>
+<style>
+  body { margin: 0; background: #fff; color: #242424; font: 20px/1.6 Georgia, "Times New Roman", serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { font: 700 40px/1.2 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; margin: 0 0 8px; }
+  h2, h3 { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; margin: 40px 0 8px; line-height: 1.25; }
+  .subtitle { color: #6b6b6b; font: 22px/1.4 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; margin: 0 0 24px; }
+  .meta { font: 14px/1.5 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #6b6b6b; border-bottom: 1px solid #e5e5e5; padding-bottom: 16px; margin-bottom: 32px; }
+  .meta a { color: #6b6b6b; }
+  p { margin: 0 0 24px; } figure { margin: 32px 0; }
+  img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  figcaption { text-align: center; font: 14px/1.4 sans-serif; color: #6b6b6b; margin-top: 8px; }
+  blockquote { border-left: 3px solid #242424; margin: 24px 0; padding-left: 20px; font-style: italic; }
+  pre { background: #f2f2f2; padding: 16px; overflow-x: auto; font: 15px/1.5 Menlo, Consolas, monospace; }
+  a { color: #1a8917; }
+  @media (prefers-color-scheme: dark) { body { background: #191919; color: #e6e6e6; } pre { background: #2a2a2a; } }
+</style></head><body><main>
+
+<h1>The Internet Almost Became a Menu</h1>
+<p class="subtitle">In 1993, it grew 997% and was beating the Web. Eighteen months later it was gone — The cause of death is written into RFC 1436.</p>
+<div class="meta">huizhou92 · 2026-08-17 · 9 min read<br/><a href="https://medium.com/it-chronicles/the-internet-almost-became-a-menu-6a809e9f106d">https://medium.com/it-chronicles/the-internet-almost-became-a-menu-6a809e9f106d</a><br/>saved 2026-12-16</div>
+<h2>IT HISTORY</h2>
+<h2><em>In 1993, it grew 997% and was beating the Web. Eighteen months later it was gone — The cause of death is written into RFC 1436.</em></h2>
+<figure><img alt="cover-medium-16x9" src="https://miro.medium.com/v2/resize:fit:1400/format:webp/0*mV1kwtD_j2z7RizO.png"/><figcaption>creator generate</figcaption></figure>
+<p>Every website you open today runs on the same thing underneath: a URL, an HTTP request, an HTML document. That whole arrangement has an official name: WWW.</p>
+<p>But in 1993, the most popular thing on the internet wasn’t WWW. It was Gopher (not Golang). Built at the University of Minnesota, it ran on port 70, plain text only, menu-driven browsing: one screen of options, pick one, get the next screen. That year, its traffic grew <strong>997%</strong>, leaving WWW far behind.</p>
+<p>Go online back then and the first thing you saw was a menu.</p>
+<p>Here’s where it gets dramatic. Just eighteen months later, Gopher had all but vanished from the internet. The turning point was a single page in February 1993: the University of Minnesota announced that commercial Gopher servers would now require a paid license.</p>
+<h3><strong>Gopher Is Still Running</strong></h3>
+<p>I connected to it while writing this piece.</p>
+<p>Port 70 can’t get out of my machine, so I pointed a browser at Floodgap’s HTTP gateway instead. It blocked me. What came back wasn’t a menu; it was an interception notice: any Chrome client without valid reverse DNS gets rejected, citing the bandwidth cost of bot scraping. Signed, Cameron Kaiser.</p>
+<p>I sat with that page for a moment. Thirty years ago Gopher lost to the Web. Thirty years later, AI crawlers are forcing Gopherspace to shut its own HTTP door.</p>
+<p>Switched to curl, and the menu came out as-is:</p>
+<figure><img alt="gopher-client-menu" src="https://miro.medium.com/v2/resize:fit:1400/format:webp/0*YkymsDzrN22vGTHA.png"/><figcaption><em>Live menu content from magical.fish, fetched on August 16, 2026, rendered in the interface style of the University of Minnesota’s official client, Internet Gopher Information Client v2.0.16. A trailing </em><code><em>/</em></code><em> marks a submenu, </em><code><em>.</em></code><em> a text file, </em><code><em>&lt;?&gt;</em></code><em> a search entry.</em></figcaption></figure>
+<p>That’s all it is. One screen of options, hit enter, next screen, nothing extra in between.</p>
+<p>I pulled the menu from top to bottom: 124 entries. Item 17 is a document the server hosts itself, titled At age 30, WWW is not the web we wanted.</p>
+<p>The Veronica-2 database currently lists <strong>357 Gopher servers still running</strong>, 5.5 million entries between them. The largest is in Poland, ftp.icm.edu.pl, with north of two million entries. Floodgap’s box has been up since 1999, running Bucktooth 0.2.9 on an IBM Power 520 under AIX, and its menu carries one line: Plain text is beautiful.</p>
+<p>Thirty-odd years, and the interface hasn’t moved a pixel.</p>
+<h3><strong>Five People Went Around the Committee</strong></h3>
+<p>Gopher was not born with dignity.</p>
+<p>In 1990, the University of Minnesota set out to build a campus information system. Twenty-some department heads and computing specialists spent months in meetings and produced one very long requirements list, plus zero lines of code. Anyone who has sat through that kind of meeting recognizes the scene.</p>
+<p>Years later, Farhad Anklesaria described it without mercy:</p>
+<blockquote><p>“A classic design-by-committee monstrosity.”</p></blockquote>
+<p>Mark McCahill didn’t wait for the meetings to finish. He pulled in Anklesaria, Paul Lindner, Daniel Torrey, and Bob Alberti, the five of them shut the door and wrote, and something usable came out fast.</p>
+<figure><img alt="Mark McCahill, creator of the Gopher protocol, 2006. Photo by Tim Wilson, CC BY 2.0, via Wikimedia Commons." src="https://miro.medium.com/v2/resize:fit:1400/format:webp/0*0v2w539LN8vjb2-f.jpg"/><figcaption><em>Mark McCahill, father of Gopher at the University of Minnesota, 2006. Photo by Tim Wilson, CC BY 2.0, via Wikimedia Commons.</em></figcaption></figure>
+<p>But the committee wouldn’t approve it. So they put the code on FTP and gave it away for free.</p>
+<p>Alberti remembers users from all over the country calling the president’s office to say this Gopher thing was great, and asking when the next version was coming out. The president, on the other end of the line, asked: “What are you people talking about?”</p>
+<p>He genuinely had no idea. Even the name was a campus in-joke: the football team is the Golden Gophers, and go-fer sounds like “go fetch.” That’s exactly what the protocol does: you want something, I hand you a menu, you pick, I hand you another menu.</p>
+<figure><img alt="University of Minnesota mascot Goldy Gopher. Photo by Lorie Shaull, CC BY-SA 2.0, via Wikimedia Commons." src="https://miro.medium.com/v2/resize:fit:1400/format:webp/0*R8Pl75WfzdtHdTct.jpg"/><figcaption><em>Goldy Gopher, mascot of the University of Minnesota football team — where the protocol’s name comes from. Photo by Lorie Shaull, CC BY-SA 2.0, via Wikimedia Commons.</em></figcaption></figure>
+<h3><strong>Back Then the Web Was Called World Wide Wait</strong></h3>
+<p>Getting online in the early nineties meant a painfully slow modem, and a single image was a luxury. Gopher went text-first, so pages arrived the instant you asked. The image-carrying Web of the same era was slow enough to earn a nickname: World Wide Wait.</p>
+<p>We barely feel that constraint today. Back then, saving a byte meant saving real money, and Gopher’s entire design turned on exactly that.</p>
+<p>It even had its own search engines early on, Veronica and Jughead, years ahead of anything on the Web. In March 1993, the protocol was finalized as RFC 1436.</p>
+<p>Holding all of this up were five people: writing the protocol, answering mail from users around the world, keeping thousands of servers running, on top of their actual university jobs. I don’t want to imagine what their inboxes looked like during those two years.</p>
+<figure><img alt="CICnet Gopher Workshop binder, August 1992. Photo by Runner1928, CC BY-SA 4.0, via Wikimedia Commons." src="https://miro.medium.com/v2/resize:fit:1400/format:webp/0*SiAlKpzpHLBNXhua.jpg"/><figcaption><em>CICnet Gopher Workshop binder, Ann Arbor, Michigan, August 1992 — the community at Gopher’s peak. Photo by Runner1928, CC BY-SA 4.0, via Wikimedia Commons.</em></figcaption></figure>
+<h3><strong>One Page</strong></h3>
+<p>The February 1993 notice ran to a single page: Gopher servers stay free for education and non-profits; commercial use has to contact the university. How much it would cost, how to negotiate, who to talk to: not a word on any of it. Just one line: please contact us.</p>
+<p>Within hours, panic had spread through the entire Gopher community.</p>
+<p>The university’s math actually made sense. In March, the team sent out a letter defending the decision, and it didn’t mince words:</p>
+<blockquote><p>“In a time where we are having budgets slashed, it is impossible to justify continued resources being allocated to Gopher development unless some good things result for the University of Minnesota.”</p></blockquote>
+<p>The community wasn’t buying it. Developers shelved their projects. Sysadmins said publicly they weren’t going to bet production systems on a protocol with an uncertain future.</p>
+<p>I get this completely. I’d have done the same thing. Betting on a protocol was never a bet on what it costs today; it’s a bet on who controls it three years out. Educational institutions stayed free, the fee schedule never actually materialized, and none of it mattered anymore. The panic alone had already finished the job.</p>
+<p>Bob Alberti’s verdict, later, came down to one line:</p>
+<blockquote><p>“That socially killed Gopher.”</p></blockquote>
+<h3><strong>CERN Gave Theirs Away</strong></h3>
+<p>At almost the same moment, CERN made the opposite call. <strong>On April 30, 1993, Tim Berners-Lee’s WWW was placed into the public domain.</strong> CERN waived every right to it. Take it. Use it. That same year, NCSA’s Mosaic put images directly in the browser window for the first time.</p>
+<p>Two institutions, three months apart, gave opposite answers to the same question.</p>
+<figure><img alt="CERN's NeXTcube — the world's first web server, with its handwritten sign &quot;This machine is a server. DO NOT POWER IT DOWN!!&quot;. Photo by Coolcaesar, CC BY-SA 3.0, via Wikimedia Commons." src="https://miro.medium.com/v2/resize:fit:1400/format:webp/0*JQjcciu7psBanS12.jpg"/><figcaption><em>The world’s first web server: CERN’s NeXTcube, with a handwritten sign reading “This machine is a server. DO NOT POWER IT DOWN!!”. Photo by Coolcaesar, CC BY-SA 3.0, via Wikimedia Commons.</em></figcaption></figure>
+<p>Paul Lindner put it less kindly:</p>
+<blockquote><p>“Who wants text menus when you can look at pictures?”</p></blockquote>
+<figure><img alt="NCSA Mosaic browser screenshot — the first graphical browser to display images inline. Screenshot by Charles Severance, CC0, via Wikimedia Commons." src="https://miro.medium.com/v2/resize:fit:1400/format:webp/0*9fCaz1jyuplrP9X2.png"/><figcaption><em>NCSA Mosaic browser interface (released 1993, screenshot captured 2013). Screenshot: Charles Severance, CC0, via Wikimedia Commons.</em></figcaption></figure>
+<h3><strong>It Died Without a Sound</strong></h3>
+<p>The team tried to save Gopher. In 1993, they shipped Gopher+, adding images and metadata, but server admins couldn’t be bothered to upgrade because barely anyone was using Gopher anymore.</p>
+<p>Between 1994 and 1995, UMTC hit a budget crisis, and McCahill and Lindner were reassigned to build Web management systems. People left, so development stopped, and nobody ever announced anything from start to finish.</p>
+<p>McCahill says he realized it was over while standing on a street. A bus went past with a URL printed on its side:</p>
+<blockquote><p>“That’s when I knew the Web was all about advertising. Gopher was not good for advertising.”</p></blockquote>
+<h3><strong>The Primer Charge Was in the RFC</strong></h3>
+<p>The licensing fee was the trigger, but the real cause was Gopher’s own design spec: RFC 1436. RFC 1436 specifies that every line in a Gopher menu looks like this:</p>
+<pre>Type  User_Name  &lt;Tab&gt;  Selector  &lt;Tab&gt;  Host  &lt;Tab&gt;  Port  &lt;CR-LF&gt;</pre>
+<p>The leading character is the type: <code>0</code> text, <code>1</code> menu, <code>7</code> search, <code>9</code> binary, <code>I</code> image. The client renders it straight off that character, no guessing, no negotiation. That was the right call in 1993, when every byte you saved on a 14.4k modem was money, was speed.</p>
+<p>The field that actually killed it is the third one. Here’s what the RFC says about the selector:</p>
+<blockquote><p>“The selector string should mean nothing to the client software; it should never be modified by the client.”</p></blockquote>
+<p>Flip back a page, and the protocol says it even more directly:</p>
+<blockquote><p>“The user only sees the user-visible name.”</p></blockquote>
+<p>Put the two together, and it’s one sentence: Gopher doesn’t support hyperlinks. The user never sees the selector string, start to finish. The client receives it and isn’t allowed to understand it or change it: take it as-is, hand it back as-is. It’s a password the server made up for itself, and only the server knows what it means. To go anywhere in Gopher, you never worked out the path yourself. You had to wait for the server to write that line into the menu it sent you. <strong>Outside the menu, there’s no way through.</strong></p>
+<p>This isn’t the client software being lazy. The protocol itself never left an opening. A type-0 item is plain text, and there’s nowhere in the grammar to mark “these characters are a link.” You could, of course, type an address into the body by hand, but that’s no different from a street address printed in a paperback book. The client won’t recognize it as anything special; you have to copy it down yourself and type it into another window. I pulled a real type-0 file off magical.fish and counted the hyperlinks in the body: zero. Because nobody wanted to write one. Because it can’t be done.</p>
+<p>So in Gopher, you read an article, you hit a person’s name, and there’s no way to point from that sentence to anyone else. To jump anywhere, you back out a level first and check whether the menu the server built for you happens to have that item on it.</p>
+<p>On the Web, by contrast, <code>&lt;a href&gt;</code> can sit behind any character in the body, pointing at any machine on Earth, with no one's permission required in advance.</p>
+<p>In 1998 Rohit Khare wrote <em>Who Killed Gopher?</em>, listing a lineup of suspects: the licensing fee, Mosaic, hyperlinks, advertising. Tim Berners-Lee, in 1999’s <em>Weaving the Web</em>, pinned it on just one: the licensing fee. Both readings hold. They’re just answering different questions. TBL is describing what happened that particular winter. Khare’s longer list is describing something else: even without that letter, this design was never going to get far.</p>
+<p>There’s some irony in how it ends. In 2005, the IETF published RFC 4266, formally defining <code>gopher://</code> as a URI scheme. Gopher survived, in the end, as a branch of the URL.</p>
+<figure><img alt="Modern Gopher menu rendered by a Gophernicus server in 2020 — nearly identical to the 1991 interface. Screenshot by Emil Engler, CC0, via Wikimedia Commons." src="https://miro.medium.com/v2/resize:fit:1400/format:webp/0*mGTdTU7d7PQvdLyV.png"/></figure>
+<p><em>A modern Gopher menu (2020, rendered by a Gophernicus server), nearly identical to the 1991 interface. Screenshot: Emil Engler, CC0, via Wikimedia Commons.</em></p>
+<h3><strong>Menus and Permissions</strong></h3>
+<p>In September 2000, the University of Minnesota open-sourced Gopher under the GPL. Seven years too late.</p>
+<p>Before I closed the terminal, I looked at that menu one more time. It’s tidier than any website I opened today, and it loads fast enough to be a joke. If that letter had never gone out in February 1993, you’d probably still be online today. It’s just that every time you wanted to go somewhere else, you’d have to back out a level first and check whether their menu had that item on it.</p>
+<p>Links won. Links don’t have to ask anyone for permission.</p>
+
+</main></body></html>
